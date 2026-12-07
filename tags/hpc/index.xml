@@ -5,7 +5,7 @@
     <link>https://ramet.github.io/tags/hpc/</link>
       <atom:link href="https://ramet.github.io/tags/hpc/index.xml" rel="self" type="application/rss+xml" />
     <description>HPC</description>
-    <generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Mon, 05 Jan 2026 00:00:00 +0000</lastBuildDate>
+    <generator>HugoBlox Kit (https://hugoblox.com)</generator><language>en-us</language><lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
     <image>
       <url>https://ramet.github.io/media/icon_hu_731727514bcb35a2.png</url>
       <title>HPC</title>
@@ -13,14 +13,536 @@
     </image>
     
     <item>
+      <title>PaStiX</title>
+      <link>https://ramet.github.io/projects/pastix/</link>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>https://ramet.github.io/projects/pastix/</guid>
+      <description>&lt;h1 id=&#34;pastix-a-sparse-direct-solver&#34;&gt;PaStiX: A sparse direct solver&lt;/h1&gt;
+&lt;div class=&#34;not-prose flex flex-wrap items-center gap-2 my-4&#34;&gt;
+  &lt;a href=&#34;https://gitlab.inria.fr/solverstack/pastix/-/commits/master&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;&lt;img src=&#34;https://gitlab.inria.fr/solverstack/pastix/badges/master/pipeline.svg&#34; alt=&#34;Pipeline status&#34; class=&#34;h-5 w-auto&#34; /&gt;&lt;/a&gt;
+  &lt;a href=&#34;https://scan.coverity.com/projects/pastix&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;&lt;img src=&#34;https://scan.coverity.com/projects/20282/badge.svg&#34; alt=&#34;Coverity Scan status&#34; class=&#34;h-5 w-auto&#34; /&gt;&lt;/a&gt;
+  &lt;a href=&#34;https://gitlab.inria.fr/solverstack/pastix/-/releases&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;&lt;img src=&#34;https://gitlab.inria.fr/solverstack/pastix/-/badges/release.svg&#34; alt=&#34;Latest release&#34; class=&#34;h-5 w-auto&#34; /&gt;&lt;/a&gt;
+  &lt;a href=&#34;https://solverstack.gitlabpages.inria.fr/pastix/&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;&lt;img src=&#34;https://img.shields.io/static/v1?label=Documentation&amp;message=master&amp;color=orange&#34; alt=&#34;Documentation&#34; class=&#34;h-5 w-auto&#34; /&gt;&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;PaStiX (Parallel Sparse matriX package) is a scientific library that provides a
+high-performance parallel solver for very large sparse linear systems based on
+direct methods. Numerical algorithms are implemented in single or double
+precision (real or complex) using LLt, LDLt, LDLh, and LU with static pivoting (for non-symmetric
+matrices having a symmetric pattern).
+This solver also provides low-rank compression methods (BLR and HODLR) to reduce the memory footprint and/or the time-to-solution, as well as mixed-precision arithmetic.&lt;/p&gt;
+&lt;h2 id=&#34;get-pastix-latest-release-v650&#34;&gt;Get PaStiX (Latest Release: v6.5.0)&lt;/h2&gt;
+&lt;p&gt;The latest official release is &lt;strong&gt;
+&lt;/strong&gt; (December 2026). All releases, source tarballs (with submodules included), and full changelogs are available on 
+.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;📄 &lt;strong&gt;
+&lt;/strong&gt; (also available on 
+)&lt;/li&gt;
+&lt;li&gt;📚 &lt;strong&gt;
+&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;To use the latest development version of PaStiX, clone the &lt;code&gt;master&lt;/code&gt; branch with its Git submodules (&lt;strong&gt;spm&lt;/strong&gt; and &lt;strong&gt;morse_cmake&lt;/strong&gt;):&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Clone with submodules&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git clone --recursive https://gitlab.inria.fr/solverstack/pastix.git
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;cd&lt;/span&gt; pastix
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;whats-new-in-v650&#34;&gt;What&amp;rsquo;s New in v6.5.0&lt;/h2&gt;
+&lt;h3 id=&#34;migration-notes-abi--api&#34;&gt;Migration Notes (ABI &amp;amp; API)&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;New ABI generation (&lt;code&gt;SOVERSION 6.5&lt;/code&gt;):&lt;/strong&gt; PaStiX 6.5 introduces versioned include directories under &lt;code&gt;include/pastix/6.5&lt;/code&gt; and ABI-suffixed installations (CMake config files, &lt;code&gt;pkg-config&lt;/code&gt;, installed Makefiles, and wrappers).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SPM-aware isolation &amp;amp; Schur API:&lt;/strong&gt; &lt;code&gt;pastixIsolateUnknowns()&lt;/code&gt; and &lt;code&gt;pastixSetSchurUnknownList()&lt;/code&gt; now take the associated &lt;code&gt;spm&lt;/code&gt; matrix as their second argument; applications using the former 3-argument interface must pass the matrix defining the list numbering. Isolation and Schur lists now follow the supplied SPM&amp;rsquo;s base and local numbering across C, Fortran, Python, and Julia interfaces.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Joint isolation ordering:&lt;/strong&gt; Unknowns are placed as &lt;code&gt;[ordered unknowns][diagonal zeros][Schur unknowns]&lt;/code&gt;. PT-Scotch uses the lists directly starting with Scotch 7.0.11, while older versions retain the compatible &lt;code&gt;graphIsolate()&lt;/code&gt; path.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Internal types hidden:&lt;/strong&gt; Internal graph and solver matrix types are no longer exposed, and &lt;code&gt;graph.h&lt;/code&gt; is no longer installed.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;key-changes&#34;&gt;Key Changes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Dependencies &amp;amp; Runtimes:&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Now depends on &lt;strong&gt;
+&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Updated &lt;strong&gt;PaRSEC 4.0.2411&lt;/strong&gt; integration and CI support (MPI is required when enabling PaRSEC).&lt;/li&gt;
+&lt;li&gt;Modernized GPU build using CMake &lt;code&gt;CUDAToolkit&lt;/code&gt; and native CUDA language support, with dedicated StarPU and PaRSEC CUDA CI builds and shared-memory GPU tests.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Build System &amp;amp; Packaging:&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Added granular &lt;code&gt;PASTIX_BUILD_*&lt;/code&gt; options to select which components, examples, tests, and wrappers are built.&lt;/li&gt;
+&lt;li&gt;Replaced &lt;code&gt;PASTIX_WITH_FORTRAN&lt;/code&gt; with &lt;code&gt;PASTIX_BUILD_FORTRAN&lt;/code&gt;, enabling the Fortran language only when needed.&lt;/li&gt;
+&lt;li&gt;Improved cross-compilation support and updated &lt;code&gt;cmake_morse&lt;/code&gt; / &lt;code&gt;spm&lt;/code&gt; submodules.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Numerical Solvers &amp;amp; Robustness:&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Added a CMake option to enable the &lt;strong&gt;full Schur complement&lt;/strong&gt; (upper and lower parts) for symmetric problems, matching MUMPS and MKL Pardiso behavior.&lt;/li&gt;
+&lt;li&gt;Fixed complex LDLt, LDLh, and StarPU complex LLt factorizations as well as per-architecture cost callbacks.&lt;/li&gt;
+&lt;li&gt;Fixed race conditions in low-rank updates, RQRRT workspace aliasing and inverse rotations, mixed-precision initialization datatype, and MPI communication-thread cleanup.&lt;/li&gt;
+&lt;li&gt;Fixed Coverity static-analysis findings, memory leaks in isolated graph handling, graph drawing, and ILU symbol construction, plus PETSc &lt;code&gt;no-hwloc&lt;/code&gt; warning handling.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Documentation:&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Completed public and internal Doxygen API documentation, fixed Doxygen target dependencies, and published the updated &lt;strong&gt;
+&lt;/strong&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;documentation&#34;&gt;Documentation&lt;/h2&gt;
+&lt;p&gt;The latest Doxygen documentation is available at 
+.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+ — quick overview of API, parameters, and usage&lt;/li&gt;
+&lt;li&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;available-features&#34;&gt;Available Features&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Features available in shared memory with POSIX threads on multicore architectures:&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;&lt;/th&gt;
+					&lt;th&gt;Seq&lt;/th&gt;
+					&lt;th&gt;Static&lt;/th&gt;
+					&lt;th&gt;Dyn&lt;/th&gt;
+					&lt;th&gt;StarPU&lt;/th&gt;
+					&lt;th&gt;PaRSEC&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;POTRF (Cholesky)&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
+					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;PXTRF (LL^t for complex)&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
+					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;HETRF (LDL^h)&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
+					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;SYTRF (LDL^t)&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
+					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;GETRF (LU)&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
+					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;TRSM&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;-&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;DIAG&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;FR/LR&lt;/td&gt;
+					&lt;td&gt;-&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;ul&gt;
+&lt;li&gt;Features available in hybrid shared/distributed memory with MPI between processes and POSIX threads within a process:&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;&lt;/th&gt;
+					&lt;th&gt;Seq&lt;/th&gt;
+					&lt;th&gt;Static&lt;/th&gt;
+					&lt;th&gt;Dyn&lt;/th&gt;
+					&lt;th&gt;StarPU&lt;/th&gt;
+					&lt;th&gt;PaRSEC&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;POTRF (Cholesky)&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR/GPU&lt;/td&gt;
+					&lt;td&gt;FR/GPU&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;PXTRF (LL^t for complex)&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR/GPU&lt;/td&gt;
+					&lt;td&gt;FR/GPU&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;HETRF (LDL^h)&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR/GPU&lt;/td&gt;
+					&lt;td&gt;FR/GPU&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;SYTRF (LDL^t)&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR/GPU&lt;/td&gt;
+					&lt;td&gt;FR/GPU&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;GETRF (LU)&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR/GPU&lt;/td&gt;
+					&lt;td&gt;FR/GPU&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;TRSM&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;-&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;DIAG&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;FR&lt;/td&gt;
+					&lt;td&gt;-&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;FR&lt;/strong&gt; means Full-Rank computations without compression techniques.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;LR&lt;/strong&gt; means Low-Rank compression technique to reduce the memory footprint and/or the time-to-solution.&lt;/li&gt;
+&lt;li&gt;&lt;em&gt;WARNING:&lt;/em&gt; GPU kernels are not available on compressed supernodes.&lt;/li&gt;
+&lt;li&gt;&lt;em&gt;WARNING:&lt;/em&gt; Low-rank compression and Schur complement are not yet available with MPI.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;installation&#34;&gt;Installation&lt;/h2&gt;
+&lt;h3 id=&#34;build-and-install-with-cmake&#34;&gt;Build and install with CMake&lt;/h3&gt;
+&lt;p&gt;PaStiX can be built using 
+. The build requires several
+library dependencies to be installed on the system:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;BLAS (MKL, OpenBLAS, &amp;hellip;) and CBLAS (sequential version required)&lt;/li&gt;
+&lt;li&gt;LAPACK and LAPACKE (sequential version required, with TMG enabled for testing)&lt;/li&gt;
+&lt;li&gt;HWLOC (highly recommended)&lt;/li&gt;
+&lt;li&gt;SCOTCH (optional, Scotch &amp;gt;= 7.0.11 recommended for native PT-Scotch joint isolation)&lt;/li&gt;
+&lt;li&gt;METIS (optional)&lt;/li&gt;
+&lt;li&gt;StarPU runtime support (optional)&lt;/li&gt;
+&lt;li&gt;PaRSEC runtime support (optional, PaRSEC 4.0.2411 with MPI)&lt;/li&gt;
+&lt;li&gt;CUDA / CUDAToolkit to enable GPU functionality with runtime support (optional)&lt;/li&gt;
+&lt;li&gt;EZTRACE to enable tracing support (optional)&lt;/li&gt;
+&lt;li&gt;Python, Julia, and Fortran compiler for wrappers and examples (optional)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;For instance, on Debian-like systems, dependencies can be installed with the following command:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo apt-get install cmake gcc gfortran libhwloc-dev libscotch-dev libopenblas-dev liblapacke-dev python3-numpy
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The main options to configure the PaStiX build are:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Standard CMake options:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;CMAKE_BUILD_TYPE&lt;/code&gt;: Debug, RelWithDebInfo, Release, MinSizeRel; we recommend using &lt;code&gt;Release&lt;/code&gt; or &lt;code&gt;RelWithDebInfo&lt;/code&gt; for best performance.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;CMAKE_INSTALL_PREFIX&lt;/code&gt;: Specify the prefix directory to install the library.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;BUILD_SHARED_LIBS=[OFF]&lt;/code&gt;: Enable building shared libraries (required for the Python/Julia wrappers).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Components &amp;amp; wrappers:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;PASTIX_BUILD_*&lt;/code&gt;: Granular options to enable/disable examples, tests, and language wrappers (including &lt;code&gt;PASTIX_BUILD_FORTRAN&lt;/code&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Integer type:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;PASTIX_INT64[=ON]&lt;/code&gt;: Enable/disable &lt;code&gt;int64_t&lt;/code&gt; for integer arrays.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Ordering libraries:
+&lt;ul&gt;
+&lt;li&gt;Ordering libraries must match the integer type chosen for integer arrays in PaStiX.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;PASTIX_ORDERING_SCOTCH[=ON]&lt;/code&gt;: Enable/disable Scotch library support for ordering.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;PASTIX_ORDERING_METIS[=OFF]&lt;/code&gt;: Enable/disable Metis library support for ordering (Metis 5.1 required).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;External schedulers:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;PASTIX_WITH_PARSEC[=OFF]&lt;/code&gt;: Enable/disable PaRSEC runtime support (PaRSEC 4.0.2411, requires MPI).&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;PASTIX_WITH_STARPU[=OFF]&lt;/code&gt;: Enable/disable StarPU runtime support.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Distributed memory:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;PASTIX_WITH_MPI=[OFF]&lt;/code&gt;: Enable/disable distributed memory support.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;External SpM library:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;PASTIX_WITH_EXTERNAL_SPM=[OFF]&lt;/code&gt;: Enable/disable the use of an external SpM library (v1.3.0+) instead of the internal submodule.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Documentation:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;BUILD_DOCUMENTATION[=OFF]&lt;/code&gt;: Enable Doxygen documentation generation.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;get-involved&#34;&gt;Get involved&lt;/h2&gt;
+&lt;h3 id=&#34;reporting-an-issue&#34;&gt;Reporting an issue&lt;/h3&gt;
+&lt;p&gt;We strongly recommend all users to use the issue tracker to report any problems with the software, or to submit feature requests:
+
+&lt;/p&gt;
+&lt;h3 id=&#34;contributions&#34;&gt;Contributions&lt;/h3&gt;
+&lt;p&gt;
+&lt;/p&gt;
+&lt;h2 id=&#34;authors&#34;&gt;Authors&lt;/h2&gt;
+&lt;p&gt;The following people contribute or contributed to the development of PaStiX:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Mathieu Faverge, PI&lt;/li&gt;
+&lt;li&gt;Pierre Ramet, PI&lt;/li&gt;
+&lt;li&gt;David Goudin&lt;/li&gt;
+&lt;li&gt;Mathias Hastaran&lt;/li&gt;
+&lt;li&gt;Pascal Hénon&lt;/li&gt;
+&lt;li&gt;Xavier Lacoste&lt;/li&gt;
+&lt;li&gt;François Pellegrini&lt;/li&gt;
+&lt;li&gt;Grégoire Pichon, Low-rank solver&lt;/li&gt;
+&lt;li&gt;Florent Pruvost, CMake and Spack&lt;/li&gt;
+&lt;li&gt;Théophile Terraz&lt;/li&gt;
+&lt;li&gt;Tony Delarue, MPI implementation&lt;/li&gt;
+&lt;li&gt;Brieuc Nicolas, Mixed precision&lt;/li&gt;
+&lt;li&gt;Alycia Lisito&lt;/li&gt;
+&lt;li&gt;Clément Richefort, Algebraic multigrid and mixed precision&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If we missed your name, please let us know so we can update the list.&lt;/p&gt;
+&lt;h2 id=&#34;citing-pastix&#34;&gt;Citing PaStiX&lt;/h2&gt;
+&lt;p&gt;Feel free to use the following publications to reference PaStiX:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Original paper that initiated PaStiX:
+&lt;ul&gt;
+&lt;li&gt;Pascal Hénon, Pierre Ramet, Jean Roman. PaStiX: A High-Performance Parallel Direct Solver for Sparse Symmetric Definite Systems. Parallel Computing, Elsevier, 2002, 28 (2), pp.301&amp;ndash;321. 
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Parallel incomplete factorization implemented in PaStiX:
+&lt;ul&gt;
+&lt;li&gt;Pascal Hénon, Pierre Ramet, Jean Roman. On finding approximate supernodes for an efficient ILU(k) factorization. Parallel Computing, Elsevier, 2008, 34, pp.345&amp;ndash;362. 
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Reordering strategy for blocking optimization in PaStiX:
+&lt;ul&gt;
+&lt;li&gt;Grégoire Pichon, Mathieu Faverge, Pierre Ramet, Jean Roman. Reordering Strategy for Blocking Optimization in Sparse Linear Solvers. SIAM Journal on Matrix Analysis and Applications, Society for Industrial and Applied Mathematics, 2017, 38 (1), pp.226&amp;ndash;248. 
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;On the use of low rank approximations in PaStiX:
+&lt;ul&gt;
+&lt;li&gt;Grégoire Pichon, Eric Darve, Mathieu Faverge, Pierre Ramet, Jean Roman. Sparse supernodal solver using block low-rank compression: Design, performance and analysis. Journal of Computational Science, Elsevier, 2018, 27, pp.255&amp;ndash;270. 
+ 
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;license&#34;&gt;License&lt;/h2&gt;
+&lt;p&gt;
+&lt;/p&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>SPM</title>
+      <link>https://ramet.github.io/projects/spm/</link>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>https://ramet.github.io/projects/spm/</guid>
+      <description>&lt;h1 id=&#34;spm-sparse-matrix-package&#34;&gt;SPM: SParse Matrix package&lt;/h1&gt;
+&lt;div class=&#34;not-prose flex flex-wrap items-center gap-2 my-4&#34;&gt;
+  &lt;a href=&#34;https://gitlab.inria.fr/solverstack/spm/-/commits/master&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;&lt;img src=&#34;https://gitlab.inria.fr/solverstack/spm/badges/master/pipeline.svg&#34; alt=&#34;Pipeline status&#34; class=&#34;h-5 w-auto&#34; /&gt;&lt;/a&gt;
+  &lt;a href=&#34;https://sonarqube.inria.fr/sonarqube/dashboard?id=solverstack_spm_AZJXx86YsbMNg1jXgzyH&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;&lt;img src=&#34;https://sonarqube.inria.fr/sonarqube/api/project_badges/measure?project=solverstack_spm_AZJXx86YsbMNg1jXgzyH&amp;metric=reliability_rating&amp;token=sqb_f0bd69aadc36621c28b1ada26167cd6e4a4fcba4&#34; alt=&#34;SonarQube reliability rating&#34; class=&#34;h-5 w-auto&#34; /&gt;&lt;/a&gt;
+  &lt;a href=&#34;https://sonarqube.inria.fr/sonarqube/component_measures?metric=coverage&amp;view=treemap&amp;id=solverstack_spm_AZJXx86YsbMNg1jXgzyH&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;&lt;img src=&#34;https://sonarqube.inria.fr/sonarqube/api/project_badges/measure?project=solverstack_spm_AZJXx86YsbMNg1jXgzyH&amp;metric=coverage&amp;token=sqb_f0bd69aadc36621c28b1ada26167cd6e4a4fcba4&#34; alt=&#34;Code coverage&#34; class=&#34;h-5 w-auto&#34; /&gt;&lt;/a&gt;
+  &lt;a href=&#34;https://gitlab.inria.fr/solverstack/spm/-/releases&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;&lt;img src=&#34;https://gitlab.inria.fr/solverstack/spm/-/badges/release.svg&#34; alt=&#34;Latest release&#34; class=&#34;h-5 w-auto&#34; /&gt;&lt;/a&gt;
+  &lt;a href=&#34;https://solverstack.gitlabpages.inria.fr/spm/&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;&lt;img src=&#34;https://img.shields.io/static/v1?label=Documentation&amp;message=master&amp;color=orange&#34; alt=&#34;Documentation&#34; class=&#34;h-5 w-auto&#34; /&gt;&lt;/a&gt;
+&lt;/div&gt;
+&lt;p&gt;SPM (SParse Matrix package) is a scientific library that provides
+comprehensive basic routines to manipulate sparse matrices in CSC, CSR,
+and IJV formats.
+The functionalities covered are:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Sparse matrix -by- dense matrix products&lt;/li&gt;
+&lt;li&gt;Sparse matrix -by- vector products&lt;/li&gt;
+&lt;li&gt;Norm computations&lt;/li&gt;
+&lt;li&gt;Matrix and vector scaling&lt;/li&gt;
+&lt;li&gt;Sort functions&lt;/li&gt;
+&lt;li&gt;Graph symmetrization, diagonal-zero detection, and merge of duplicate entries&lt;/li&gt;
+&lt;li&gt;Random generators for right-hand sides&lt;/li&gt;
+&lt;li&gt;Verification routines for linear solvers&lt;/li&gt;
+&lt;li&gt;In-place format conversion routines&lt;/li&gt;
+&lt;li&gt;Drivers to read matrices from files (MatrixMarket, Harwell-Boeing/RSA, IJV, &amp;hellip;)&lt;/li&gt;
+&lt;li&gt;Laplacian generators for stencils&lt;/li&gt;
+&lt;li&gt;Multi-DOF and variadic DOF support&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Python, Julia, and Fortran 90 wrappers are included in the package.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Warning&lt;/em&gt;: This package does not currently aim for peak performance,
+but rather provides a portable API and a simple interface to manipulate
+sparse matrices in both shared and distributed memory. This is conceptually
+similar to what was proposed in the 
+
+module for shared memory.&lt;/p&gt;
+&lt;h2 id=&#34;get-spm-latest-release-v130&#34;&gt;Get SPM (Latest Release: v1.3.0)&lt;/h2&gt;
+&lt;p&gt;The latest official release is &lt;strong&gt;
+&lt;/strong&gt; (November 2026). All releases, source tarballs (use the &lt;em&gt;Download release&lt;/em&gt; link so submodules are included), and changelogs are available on 
+.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;📚 &lt;strong&gt;
+&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;To use the latest development version of SPM, clone the &lt;code&gt;master&lt;/code&gt; branch with the &lt;strong&gt;morse_cmake&lt;/strong&gt; Git submodule:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Clone with submodules&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git clone --recursive https://gitlab.inria.fr/solverstack/spm.git
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;cd&lt;/span&gt; spm
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;whats-new-in-v130&#34;&gt;What&amp;rsquo;s New in v1.3.0&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Diagonal-zero detection API:&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Added &lt;code&gt;spmGetDiagonalZeros()&lt;/code&gt; to detect vertices with a zero or missing diagonal block in CSC, CSR, and IJV matrices, returning local indices and a global count for distributed matrices.&lt;/li&gt;
+&lt;li&gt;Added &lt;code&gt;spmFreeDiagonalZeros()&lt;/code&gt; to release lists returned by &lt;code&gt;spmGetDiagonalZeros()&lt;/code&gt; using the library allocator.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Build System &amp;amp; Packaging:&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Added support for installing &lt;code&gt;int32&lt;/code&gt; and &lt;code&gt;int64&lt;/code&gt; variants side by side, with a CMake package dispatcher that selects the requested integer size.&lt;/li&gt;
+&lt;li&gt;Added independent build options for examples, tests, and the Python, Julia, and Fortran wrappers.&lt;/li&gt;
+&lt;li&gt;Removed Fortran as a required project language when the Fortran wrapper is not built.&lt;/li&gt;
+&lt;li&gt;Improved cross-compilation support (including MPI communicator size detection) and fixed CMake / &lt;code&gt;pkg-config&lt;/code&gt; packaging for integer-size selection and MPI compile definitions.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Reliability, Wrappers &amp;amp; Quality:&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Hardened allocation-failure handling in diagonal-zero detection, symmetrization, redistribution, and sparse-array compaction.&lt;/li&gt;
+&lt;li&gt;Fixed the replicated state of distributed matrices owned by a single MPI process and skipped unnecessary single-process computations.&lt;/li&gt;
+&lt;li&gt;Fixed memory leaks, initialization on error paths, and error propagation in SPM I/O and test routines.&lt;/li&gt;
+&lt;li&gt;Fixed pointer-to-pointer handling in generated wrappers, corrected-matrix handling in the Python wrapper, and Fortran wrapper warnings related to MPI communicators and pointer conversions.&lt;/li&gt;
+&lt;li&gt;Improved public API documentation and resolved compiler and static-analysis warnings to allow builds with &lt;code&gt;-Werror&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;documentation&#34;&gt;Documentation&lt;/h2&gt;
+&lt;p&gt;The latest Doxygen documentation is available at 
+.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;installation&#34;&gt;Installation&lt;/h2&gt;
+&lt;h3 id=&#34;build-and-install-with-cmake&#34;&gt;Build and install with CMake&lt;/h3&gt;
+&lt;p&gt;SPM can be built using 
+. The build requires several
+library dependencies to be installed on the system:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;BLAS (MKL, OpenBLAS, &amp;hellip;) and CBLAS (sequential version required)&lt;/li&gt;
+&lt;li&gt;LAPACK and LAPACKE&lt;/li&gt;
+&lt;li&gt;Python, Julia, and Fortran compiler for wrappers and examples (optional)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;For instance, on Debian-like systems, dependencies can be installed with the following command:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo apt-get install cmake gcc gfortran libopenblas-dev liblapacke-dev python3-numpy
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;The main options to configure the SPM build are:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Standard CMake options:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;CMAKE_BUILD_TYPE&lt;/code&gt;: Debug, RelWithDebInfo, Release, MinSizeRel; we recommend using &lt;code&gt;Release&lt;/code&gt; or &lt;code&gt;RelWithDebInfo&lt;/code&gt; for best performance.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;CMAKE_INSTALL_PREFIX&lt;/code&gt;: Specify the prefix directory to install the library.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;BUILD_SHARED_LIBS=[OFF]&lt;/code&gt;: Enable building shared libraries (required for the Python/Julia wrappers).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Integer type:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;SPM_INT64[=ON]&lt;/code&gt;: Enable/disable &lt;code&gt;int64_t&lt;/code&gt; for integer arrays (&lt;code&gt;int32&lt;/code&gt; and &lt;code&gt;int64&lt;/code&gt; variants can now be installed side by side).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Components &amp;amp; wrappers:
+&lt;ul&gt;
+&lt;li&gt;Independent build options to enable/disable examples, tests, and the Python, Julia, and Fortran wrappers.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Documentation:
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;BUILD_DOCUMENTATION[=OFF]&lt;/code&gt;: Enable Doxygen documentation generation.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;get-involved&#34;&gt;Get involved!&lt;/h2&gt;
+&lt;h3 id=&#34;reporting-an-issue&#34;&gt;Reporting an issue&lt;/h3&gt;
+&lt;p&gt;We strongly recommend all users to use the issue tracker to report any
+problems with the software, or to submit feature requests:
+
+&lt;/p&gt;
+&lt;h3 id=&#34;contributions&#34;&gt;Contributions&lt;/h3&gt;
+&lt;p&gt;
+&lt;/p&gt;
+&lt;h2 id=&#34;authors&#34;&gt;Authors&lt;/h2&gt;
+&lt;p&gt;The following people contribute or contributed to the development of SPM:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Mathieu Faverge&lt;/li&gt;
+&lt;li&gt;Matthieu Kuhn&lt;/li&gt;
+&lt;li&gt;Xavier Lacoste&lt;/li&gt;
+&lt;li&gt;Selmane Lebdaoui&lt;/li&gt;
+&lt;li&gt;Grégoire Pichon&lt;/li&gt;
+&lt;li&gt;Florent Pruvost&lt;/li&gt;
+&lt;li&gt;Pierre Ramet&lt;/li&gt;
+&lt;li&gt;Théophile Terraz&lt;/li&gt;
+&lt;li&gt;Tony Delarue&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If we missed your name, please let us know so we can update the list.&lt;/p&gt;
+&lt;h2 id=&#34;license&#34;&gt;License&lt;/h2&gt;
+&lt;p&gt;
+&lt;/p&gt;
+</description>
+    </item>
+    
+    <item>
       <title>Chameleon</title>
       <link>https://ramet.github.io/projects/chameleon/</link>
       <pubDate>Mon, 05 Jan 2026 00:00:00 +0000</pubDate>
       <guid>https://ramet.github.io/projects/chameleon/</guid>
       <description>&lt;h1 id=&#34;chameleon-a-dense-linear-algebra-solver&#34;&gt;Chameleon: A dense linear algebra solver&lt;/h1&gt;
-&lt;p&gt;
- 
-&lt;/p&gt;
+&lt;div class=&#34;not-prose flex flex-wrap items-center gap-2 my-4&#34;&gt;
+  &lt;a href=&#34;https://gitlab.inria.fr/solverstack/chameleon/-/commits/master&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;&lt;img src=&#34;https://gitlab.inria.fr/solverstack/chameleon/badges/master/pipeline.svg&#34; alt=&#34;Pipeline status&#34; class=&#34;h-5 w-auto&#34; /&gt;&lt;/a&gt;
+  &lt;a href=&#34;https://scan.coverity.com/projects/chameleon&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;&lt;img src=&#34;https://scan.coverity.com/projects/10590/badge.svg&#34; alt=&#34;Coverity Scan status&#34; class=&#34;h-5 w-auto&#34; /&gt;&lt;/a&gt;
+  &lt;a href=&#34;https://sonarqube.inria.fr/sonarqube/dashboard?id=solverstack_chameleon_AZJTCfl1sbMNg1jXgm3k&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;&lt;img src=&#34;https://sonarqube.inria.fr/sonarqube/api/project_badges/measure?project=solverstack_chameleon_AZJTCfl1sbMNg1jXgm3k&amp;metric=reliability_rating&amp;token=sqb_514c763423ded5d62a691ef0210596ccaaead26e&#34; alt=&#34;SonarQube reliability rating&#34; class=&#34;h-5 w-auto&#34; /&gt;&lt;/a&gt;
+  &lt;a href=&#34;https://sonarqube.inria.fr/sonarqube/component_measures?metric=coverage&amp;view=treemap&amp;id=solverstack_chameleon_AZJTCfl1sbMNg1jXgm3k&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;&lt;img src=&#34;https://sonarqube.inria.fr/sonarqube/api/project_badges/measure?project=solverstack_chameleon_AZJTCfl1sbMNg1jXgm3k&amp;metric=coverage&amp;token=sqb_514c763423ded5d62a691ef0210596ccaaead26e&#34; alt=&#34;Code coverage&#34; class=&#34;h-5 w-auto&#34; /&gt;&lt;/a&gt;
+  &lt;a href=&#34;https://gitlab.inria.fr/solverstack/chameleon/-/releases&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;&lt;img src=&#34;https://gitlab.inria.fr/solverstack/chameleon/-/badges/release.svg&#34; alt=&#34;Latest release&#34; class=&#34;h-5 w-auto&#34; /&gt;&lt;/a&gt;
+  &lt;a href=&#34;https://solverstack.gitlabpages.inria.fr/chameleon/&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;&lt;img src=&#34;https://img.shields.io/static/v1?label=Documentation&amp;message=master&amp;color=orange&#34; alt=&#34;Documentation&#34; class=&#34;h-5 w-auto&#34; /&gt;&lt;/a&gt;
+&lt;/div&gt;
 &lt;p&gt;Chameleon is a scientific C library providing high-performance routines to solve dense linear systems (general, symmetric positive definite, least squares) using LU, Cholesky, QR and LQ factorizations, as well as singular value (SVD) and eigenvalue (EVD) decompositions. Real and complex arithmetic are supported in both single and double precision.&lt;/p&gt;
 &lt;p&gt;Chameleon is designed to fully exploit modern heterogeneous and distributed supercomputers. Relying on a tile matrix layout, algorithms are expressed as task graphs and executed dynamically by innovative runtime systems:&lt;/p&gt;
 &lt;ul&gt;
@@ -193,424 +715,6 @@
 &lt;li&gt;Adapting computational kernels and direct/hybrid factorization methods to accelerated and vector RISC-V architectures.&lt;/li&gt;
 &lt;li&gt;Evaluating performance at exascale in collaboration with European academic and industrial partners.&lt;/li&gt;
 &lt;/ul&gt;
-</description>
-    </item>
-    
-    <item>
-      <title>PaStiX</title>
-      <link>https://ramet.github.io/projects/pastix/</link>
-      <pubDate>Fri, 12 Jul 2024 00:00:00 +0000</pubDate>
-      <guid>https://ramet.github.io/projects/pastix/</guid>
-      <description>&lt;h1 id=&#34;pastix-a-sparse-direct-solver&#34;&gt;PaStiX: A sparse direct solver&lt;/h1&gt;
-&lt;p&gt;
- 
-
-&lt;/p&gt;
-&lt;p&gt;PaStiX (Parallel Sparse matriX package) is a scientific library that provides a
-high-performance parallel solver for very large sparse linear systems based on
-direct methods. Numerical algorithms are implemented in single or double
-precision (real or complex) using LLt, LDLt and LU with static pivoting (for non-symmetric
-matrices having a symmetric pattern).
-This solver also provides low-rank compression methods (BLR and HODLR) to reduce the memory footprint and/or the time-to-solution, as well as mixed-precision arithmetic.&lt;/p&gt;
-&lt;h2 id=&#34;get-pastix&#34;&gt;Get PaStiX&lt;/h2&gt;
-&lt;p&gt;The latest official release is &lt;strong&gt;v6.4.0&lt;/strong&gt; (July 2024). All releases, source tarballs, and changelogs are available on 
-.&lt;/p&gt;
-&lt;p&gt;To use the latest development version of PaStiX, please clone the master
-branch. Note that PaStiX contains git submodules (&lt;strong&gt;spm&lt;/strong&gt; and &lt;strong&gt;morse_cmake&lt;/strong&gt;):&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Clone with submodules&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git clone --recursive https://gitlab.inria.fr/solverstack/pastix.git
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;cd&lt;/span&gt; pastix
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;available-features&#34;&gt;Available Features&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;Features available in shared memory with POSIX threads on multicore architectures:&lt;/li&gt;
-&lt;/ul&gt;
-&lt;table&gt;
-	&lt;thead&gt;
-			&lt;tr&gt;
-					&lt;th&gt;&lt;/th&gt;
-					&lt;th&gt;Seq&lt;/th&gt;
-					&lt;th&gt;Static&lt;/th&gt;
-					&lt;th&gt;Dyn&lt;/th&gt;
-					&lt;th&gt;StarPU&lt;/th&gt;
-					&lt;th&gt;PaRSEC&lt;/th&gt;
-			&lt;/tr&gt;
-	&lt;/thead&gt;
-	&lt;tbody&gt;
-			&lt;tr&gt;
-					&lt;td&gt;POTRF (Cholesky)&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
-					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;PXTRF (LL^t for complex)&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
-					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;HETRF (LDL^h)&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
-					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;SYTRF (LDL^t)&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
-					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;GETRF (LU)&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
-					&lt;td&gt;FR/LR/GPU&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;TRSM&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;-&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;DIAG&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;FR/LR&lt;/td&gt;
-					&lt;td&gt;-&lt;/td&gt;
-			&lt;/tr&gt;
-	&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;ul&gt;
-&lt;li&gt;Features available in hybrid shared/distributed memory with MPI between processes and POSIX threads within a process:&lt;/li&gt;
-&lt;/ul&gt;
-&lt;table&gt;
-	&lt;thead&gt;
-			&lt;tr&gt;
-					&lt;th&gt;&lt;/th&gt;
-					&lt;th&gt;Seq&lt;/th&gt;
-					&lt;th&gt;Static&lt;/th&gt;
-					&lt;th&gt;Dyn&lt;/th&gt;
-					&lt;th&gt;StarPU&lt;/th&gt;
-					&lt;th&gt;PaRSEC&lt;/th&gt;
-			&lt;/tr&gt;
-	&lt;/thead&gt;
-	&lt;tbody&gt;
-			&lt;tr&gt;
-					&lt;td&gt;POTRF (Cholesky)&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR/GPU&lt;/td&gt;
-					&lt;td&gt;FR/GPU&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;PXTRF (LL^t for complex)&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR/GPU&lt;/td&gt;
-					&lt;td&gt;FR/GPU&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;HETRF (LDL^h)&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR/GPU&lt;/td&gt;
-					&lt;td&gt;FR/GPU&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;SYTRF (LDL^t)&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR/GPU&lt;/td&gt;
-					&lt;td&gt;FR/GPU&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;GETRF (LU)&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR/GPU&lt;/td&gt;
-					&lt;td&gt;FR/GPU&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;TRSM&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;-&lt;/td&gt;
-			&lt;/tr&gt;
-			&lt;tr&gt;
-					&lt;td&gt;DIAG&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;FR&lt;/td&gt;
-					&lt;td&gt;-&lt;/td&gt;
-			&lt;/tr&gt;
-	&lt;/tbody&gt;
-&lt;/table&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;FR&lt;/strong&gt; means Full-Rank computations without compression techniques.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;LR&lt;/strong&gt; means Low-Rank compression technique to reduce the memory footprint and/or the time-to-solution.&lt;/li&gt;
-&lt;li&gt;&lt;em&gt;WARNING:&lt;/em&gt; GPU kernels are not available on compressed supernodes.&lt;/li&gt;
-&lt;li&gt;&lt;em&gt;WARNING:&lt;/em&gt; Low-rank compression and Schur complement are not yet available with MPI.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id=&#34;documentation&#34;&gt;Documentation&lt;/h2&gt;
-&lt;p&gt;The latest Doxygen documentation is available 
-.&lt;/p&gt;
-&lt;p&gt;The 
- and 
- of the solver are described. Some 
- are also provided.&lt;/p&gt;
-&lt;h2 id=&#34;installation&#34;&gt;Installation&lt;/h2&gt;
-&lt;h3 id=&#34;build-and-install-with-cmake&#34;&gt;Build and install with CMake&lt;/h3&gt;
-&lt;p&gt;PaStiX can be built using 
-. The build requires several
-library dependencies to be installed on the system:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;BLAS (MKL, OpenBLAS, &amp;hellip;) and CBLAS (sequential version required)&lt;/li&gt;
-&lt;li&gt;LAPACK and LAPACKE (sequential version required, with TMG enabled for testing)&lt;/li&gt;
-&lt;li&gt;HWLOC (highly recommended)&lt;/li&gt;
-&lt;li&gt;SCOTCH (optional)&lt;/li&gt;
-&lt;li&gt;METIS (optional)&lt;/li&gt;
-&lt;li&gt;STARPU runtime support (optional)&lt;/li&gt;
-&lt;li&gt;PARSEC runtime support (optional)&lt;/li&gt;
-&lt;li&gt;CUDA/CuBLAS to enable GPU functionality with runtime support (optional)&lt;/li&gt;
-&lt;li&gt;EZTRACE to enable tracing support (optional)&lt;/li&gt;
-&lt;li&gt;Python and Fortran compiler for wrappers and examples (optional)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;For instance, on Debian-like systems, dependencies can be installed with the following command:&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;  sudo apt-get install cmake gcc gfortran libhwloc-dev libscotch-dev libopenblas-dev liblapacke-dev python3-numpy
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;The main options to configure the PaStiX build are:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Standard CMake options:
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;CMAKE_BUILD_TYPE&lt;/code&gt;: Debug, RelWithDebInfo, Release, MinSizeRel; we recommend using &lt;code&gt;Release&lt;/code&gt; or &lt;code&gt;RelWithDebInfo&lt;/code&gt; for best performance.&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;CMAKE_INSTALL_PREFIX&lt;/code&gt;: Specify the prefix directory to install the library.&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;BUILD_SHARED_LIBS=[OFF]&lt;/code&gt;: Enable building shared libraries (required for the Python wrapper).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;Integer type:
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;PASTIX_INT64[=ON]&lt;/code&gt;: Enable/disable int64_t for integer arrays.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;Ordering libraries:
-&lt;ul&gt;
-&lt;li&gt;Ordering libraries must match the integer type chosen for integer arrays in PaStiX.&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;PASTIX_ORDERING_SCOTCH[=ON]&lt;/code&gt;: Enable/disable Scotch library support for ordering.&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;PASTIX_ORDERING_METIS[=OFF]&lt;/code&gt;: Enable/disable Metis library support for ordering (Metis 5.1 required).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;External schedulers:
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;PASTIX_WITH_PARSEC[=OFF]&lt;/code&gt;: Enable/disable PaRSEC runtime support. Requires installing PaRSEC tag &lt;code&gt;pastix-&amp;lt;releasenumber&amp;gt;&lt;/code&gt; (&lt;code&gt;mymaster&lt;/code&gt; for master branch) from the repository 
- that includes patches on top of the original PaRSEC runtime system. PaRSEC needs to be compiled with option &lt;code&gt;-DPARSEC_WITH_DEVEL_HEADERS=ON&lt;/code&gt;.&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;PASTIX_WITH_STARPU[=OFF]&lt;/code&gt;: Enable/disable StarPU runtime support (requires StarPU 1.3).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;Distributed memory:
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;PASTIX_WITH_MPI=[OFF]&lt;/code&gt;: Enable/disable distributed memory support (see above for details). If used with the PaRSEC library, MPI should be enabled or disabled consistently in both libraries.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;External SpM library:
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;PASTIX_WITH_EXTERNAL_SPM=[OFF]&lt;/code&gt;: Enable/disable the use of an external SpM library in favor of the internal one.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;Documentation:
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;BUILD_DOCUMENTATION[=OFF]&lt;/code&gt;: Enable Doxygen documentation generation.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id=&#34;get-involved&#34;&gt;Get involved&lt;/h2&gt;
-&lt;h3 id=&#34;reporting-an-issue&#34;&gt;Reporting an issue&lt;/h3&gt;
-&lt;p&gt;We strongly recommend all users to use the issue tracker to report any problems with the software, or to submit feature requests. We will do our best to answer them in a timely manner.&lt;/p&gt;
-&lt;h3 id=&#34;contributions&#34;&gt;Contributions&lt;/h3&gt;
-&lt;p&gt;
-&lt;/p&gt;
-&lt;h2 id=&#34;authors&#34;&gt;Authors&lt;/h2&gt;
-&lt;p&gt;The following people contribute or contributed to the development of PaStiX:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Mathieu Faverge, PI&lt;/li&gt;
-&lt;li&gt;Pierre Ramet, PI&lt;/li&gt;
-&lt;li&gt;David Goudin&lt;/li&gt;
-&lt;li&gt;Mathias Hastaran&lt;/li&gt;
-&lt;li&gt;Pascal Henon&lt;/li&gt;
-&lt;li&gt;Xavier Lacoste&lt;/li&gt;
-&lt;li&gt;François Pellegrini&lt;/li&gt;
-&lt;li&gt;Grégoire Pichon, Low-rank solver&lt;/li&gt;
-&lt;li&gt;Florent Pruvost, CMake and Spack&lt;/li&gt;
-&lt;li&gt;Theophile Terraz&lt;/li&gt;
-&lt;li&gt;Tony Delarue, MPI implementation&lt;/li&gt;
-&lt;li&gt;Brieuc Nicolas, Mixed precision&lt;/li&gt;
-&lt;li&gt;Alycia Lisito&lt;/li&gt;
-&lt;li&gt;Clément Richefort, Algebraic multigrid and mixed precision&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;If we missed your name, please let us know so we can update the list.&lt;/p&gt;
-&lt;h2 id=&#34;citing-pastix&#34;&gt;Citing PaStiX&lt;/h2&gt;
-&lt;p&gt;Feel free to use the following publications to reference PaStiX:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Original paper that initiated PaStiX:
-&lt;ul&gt;
-&lt;li&gt;Pascal Hénon, Pierre Ramet, Jean Roman. PaStiX: A High-Performance Parallel Direct Solver for Sparse Symmetric Definite Systems. Parallel Computing, Elsevier, 2002, 28 (2), pp.301&amp;ndash;321. 
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;Parallel incomplete factorization implemented in PaStiX:
-&lt;ul&gt;
-&lt;li&gt;Pascal Hénon, Pierre Ramet, Jean Roman. On finding approximate supernodes for an efficient ILU(k) factorization. Parallel Computing, Elsevier, 2008, 34, pp.345&amp;ndash;362. 
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;Reordering strategy for blocking optimization in PaStiX:
-&lt;ul&gt;
-&lt;li&gt;Grégoire Pichon, Mathieu Faverge, Pierre Ramet, Jean Roman. Reordering Strategy for Blocking Optimization in Sparse Linear Solvers. SIAM Journal on Matrix Analysis and Applications, Society for Industrial and Applied Mathematics, 2017, 38 (1), pp.226&amp;ndash;248. 
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;On the use of low rank approximations in PaStiX:
-&lt;ul&gt;
-&lt;li&gt;Grégoire Pichon, Eric Darve, Mathieu Faverge, Pierre Ramet, Jean Roman. Sparse supernodal solver using block low-rank compression: Design, performance and analysis. Journal of Computational Science, Elsevier, 2018, 27, pp.255&amp;ndash;270. 
- 
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id=&#34;license&#34;&gt;License&lt;/h2&gt;
-&lt;p&gt;
-&lt;/p&gt;
-</description>
-    </item>
-    
-    <item>
-      <title>SPM</title>
-      <link>https://ramet.github.io/projects/spm/</link>
-      <pubDate>Tue, 09 Jul 2024 00:00:00 +0000</pubDate>
-      <guid>https://ramet.github.io/projects/spm/</guid>
-      <description>&lt;h1 id=&#34;spm-sparse-matrix-package&#34;&gt;SPM: SParse Matrix package&lt;/h1&gt;
-&lt;p&gt;
- 
-
-&lt;/p&gt;
-&lt;p&gt;SPM (SParse Matrix package) is a scientific library that provides
-comprehensive basic routines to manipulate sparse matrices in CSC, CSR,
-and IJV formats.
-The functionalities covered are:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Sparse matrix -by- dense matrix products&lt;/li&gt;
-&lt;li&gt;Sparse matrix -by- vector products&lt;/li&gt;
-&lt;li&gt;Norm computations&lt;/li&gt;
-&lt;li&gt;Matrix and vector scaling&lt;/li&gt;
-&lt;li&gt;Sort functions&lt;/li&gt;
-&lt;li&gt;Graph symmetrization and merge of duplicate entries&lt;/li&gt;
-&lt;li&gt;Random generators for right-hand sides&lt;/li&gt;
-&lt;li&gt;Verification routines for linear solvers&lt;/li&gt;
-&lt;li&gt;In-place format conversion routines&lt;/li&gt;
-&lt;li&gt;Drivers to read matrices from files (MatrixMarket, Harwell-Boeing/RSA, IJV, &amp;hellip;)&lt;/li&gt;
-&lt;li&gt;Laplacian generators for stencils&lt;/li&gt;
-&lt;li&gt;Multi-DOF and variadic DOF support&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;Python, Julia, and Fortran 90 wrappers are included in the package.&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;Warning&lt;/em&gt;: This package does not currently aim for peak performance,
-but rather provides a portable API and a simple interface to manipulate
-sparse matrices in both shared and distributed memory. This is conceptually
-similar to what was proposed in the 
-
-module for shared memory.&lt;/p&gt;
-&lt;h2 id=&#34;get-spm&#34;&gt;Get SPM&lt;/h2&gt;
-&lt;p&gt;The latest official release is &lt;strong&gt;v1.2.4&lt;/strong&gt; (July 2024). All releases, source tarballs, and changelogs are available on 
-.&lt;/p&gt;
-&lt;p&gt;To use the latest development version of SPM, please clone the master
-branch. Note that SPM contains the &lt;strong&gt;morse_cmake&lt;/strong&gt; &lt;code&gt;git submodule&lt;/code&gt;.
-To obtain the source code, please use the following commands:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# Clone with submodules&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;git clone --recursive https://gitlab.inria.fr/solverstack/spm.git
-&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nb&#34;&gt;cd&lt;/span&gt; spm
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;documentation&#34;&gt;Documentation&lt;/h2&gt;
-&lt;p&gt;The latest Doxygen documentation is available 
-.&lt;/p&gt;
-&lt;p&gt;The main functionalities are listed 
-.&lt;/p&gt;
-&lt;h2 id=&#34;installation&#34;&gt;Installation&lt;/h2&gt;
-&lt;h3 id=&#34;build-and-install-with-cmake&#34;&gt;Build and install with CMake&lt;/h3&gt;
-&lt;p&gt;SPM can be built using 
-. The build requires several
-library dependencies to be installed on the system:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;BLAS (MKL, OpenBLAS, &amp;hellip;) and CBLAS (sequential version required)&lt;/li&gt;
-&lt;li&gt;LAPACK and LAPACKE&lt;/li&gt;
-&lt;li&gt;Python and Fortran compiler for wrappers and examples (optional)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;For instance, on Debian-like systems, dependencies can be installed with the following command:&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;  sudo apt-get install cmake gcc gfortran libopenblas-dev liblapacke-dev python3-numpy
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;The main options to configure the SPM build are:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Standard CMake options:
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;CMAKE_BUILD_TYPE&lt;/code&gt;: Debug, RelWithDebInfo, Release, MinSizeRel; we recommend using &lt;code&gt;Release&lt;/code&gt; or &lt;code&gt;RelWithDebInfo&lt;/code&gt; for best performance.&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;CMAKE_INSTALL_PREFIX&lt;/code&gt;: Specify the prefix directory to install the library.&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;BUILD_SHARED_LIBS=[OFF]&lt;/code&gt;: Enable building shared libraries (required for the Python wrapper).&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;Integer type:
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;SPM_INT64[=ON]&lt;/code&gt;: Enable/disable int64_t for integer arrays.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;Documentation:
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;BUILD_DOCUMENTATION[=OFF]&lt;/code&gt;: Enable Doxygen documentation generation.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id=&#34;get-involved&#34;&gt;Get involved!&lt;/h2&gt;
-&lt;h3 id=&#34;reporting-an-issue&#34;&gt;Reporting an issue&lt;/h3&gt;
-&lt;p&gt;We strongly recommend all users to use the issue tracker to report any
-problems with the software, or to submit feature requests. We will do
-our best to answer them in a timely manner.&lt;/p&gt;
-&lt;h3 id=&#34;contributions&#34;&gt;Contributions&lt;/h3&gt;
-&lt;p&gt;
-&lt;/p&gt;
-&lt;h2 id=&#34;authors&#34;&gt;Authors&lt;/h2&gt;
-&lt;p&gt;The following people contribute or contributed to the development of SPM:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Mathieu Faverge&lt;/li&gt;
-&lt;li&gt;Matthieu Kuhn&lt;/li&gt;
-&lt;li&gt;Xavier Lacoste&lt;/li&gt;
-&lt;li&gt;Selmane Lebdaoui&lt;/li&gt;
-&lt;li&gt;Grégoire Pichon&lt;/li&gt;
-&lt;li&gt;Florent Pruvost&lt;/li&gt;
-&lt;li&gt;Pierre Ramet&lt;/li&gt;
-&lt;li&gt;Theophile Terraz&lt;/li&gt;
-&lt;li&gt;Tony Delarue&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;If we missed your name, please let us know so we can update the list.&lt;/p&gt;
-&lt;h2 id=&#34;license&#34;&gt;License&lt;/h2&gt;
-&lt;p&gt;
-&lt;/p&gt;
 </description>
     </item>
     
